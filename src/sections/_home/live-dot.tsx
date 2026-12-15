@@ -4,7 +4,12 @@ import { homeTokens } from './home-tokens';
 
 // ----------------------------------------------------------------------
 
-export default function LiveDot() {
+type Props = {
+  color?: string;
+  ringColor?: string;
+};
+
+export default function LiveDot({ color = homeTokens.accent, ringColor = 'rgba(194, 31, 48, 0.2)' }: Props) {
   return (
     <Box
       aria-hidden
@@ -13,8 +18,8 @@ export default function LiveDot() {
         height: 8,
         flexShrink: 0,
         borderRadius: '50%',
-        bgcolor: homeTokens.accent,
-        boxShadow: '0 0 0 3px rgba(194, 31, 48, 0.2)',
+        bgcolor: color,
+        boxShadow: `0 0 0 3px ${ringColor}`,
       }}
     />
   );
