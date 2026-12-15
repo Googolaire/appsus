@@ -33,25 +33,32 @@ export default function SecondaryActions() {
 
   return (
     <Box sx={{ width: 1 }}>
-      <Stack direction="row" flexWrap="wrap" justifyContent="center" gap={1}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        flexWrap="wrap"
+        justifyContent="center"
+        alignItems="center"
+        gap={{ xs: 0.5, sm: 2 }}
+        divider={<Box sx={{ display: { xs: 'none', sm: 'block' }, width: '1px', height: 28, bgcolor: homeTokens.borderStrong }} />}
+      >
         <Button
           variant="text"
-          size="small"
+          size="medium"
           aria-expanded={importOpen}
           aria-controls={GITHUB_IMPORT_ID}
           onClick={() => setImportOpen((open) => !open)}
-          startIcon={<Iconify icon="mdi:github" />}
-          sx={secondaryButtonSx}
+          startIcon={<Iconify icon="mdi:github" width={22} />}
+          sx={{ ...secondaryButtonSx, color: homeTokens.text, fontSize: 15 }}
         >
           Import from GitHub
         </Button>
 
         <Button
           variant="text"
-          size="small"
+          size="medium"
           onClick={() => router.push(`${paths.room.detail('new')}?mode=code`)}
-          startIcon={<Iconify icon="mdi:code-tags" />}
-          sx={secondaryButtonSx}
+          startIcon={<Iconify icon="mdi:code-tags" width={22} />}
+          sx={{ ...secondaryButtonSx, color: homeTokens.text, fontSize: 15 }}
         >
           Start with Code
         </Button>
@@ -60,8 +67,9 @@ export default function SecondaryActions() {
           component={NextLink}
           href="#arena"
           variant="text"
-          size="small"
-          sx={secondaryButtonSx}
+          size="medium"
+          startIcon={<Iconify icon="mdi:cube-outline" width={22} />}
+          sx={{ ...secondaryButtonSx, color: homeTokens.text, fontSize: 15 }}
         >
           Browse Templates
         </Button>

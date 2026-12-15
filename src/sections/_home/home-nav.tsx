@@ -8,19 +8,20 @@ import Container from '@mui/material/Container';
 
 import { paths } from 'src/routes/paths';
 
+import LiveDot from './live-dot';
 import { homeTokens, monoFontFamily } from './home-tokens';
 
 // ----------------------------------------------------------------------
 
 export default function HomeNav() {
   return (
-    <Box component="header" sx={{ borderBottom: 1, borderColor: homeTokens.border }}>
-      <Container maxWidth="lg">
+    <Box component="header" sx={{ position: 'relative', zIndex: 2 }}>
+      <Container maxWidth="xl">
         <Stack
           direction="row"
           alignItems="center"
           justifyContent="space-between"
-          sx={{ height: 64 }}
+          sx={{ height: { xs: 60, md: 76 } }}
         >
           <Link
             component={NextLink}
@@ -28,29 +29,51 @@ export default function HomeNav() {
             underline="none"
             aria-label="apps.us vibe home"
             sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
               color: homeTokens.text,
               fontFamily: monoFontFamily,
-              fontSize: 15,
-              fontWeight: 600,
+              fontSize: { xs: 14, sm: 18 },
+              fontWeight: 700,
+              letterSpacing: '-0.04em',
             }}
           >
-            {'>_ apps.us / vibe'}
+            <Box
+              component="img"
+              src="/apps-us-logo-nav.png"
+              alt="apps.us / vibe"
+              sx={{
+                display: 'block',
+                width: { xs: 158, sm: 220 },
+                height: 'auto',
+                objectFit: 'contain',
+                flexShrink: 0,
+              }}
+            />
           </Link>
 
-          <Stack direction="row" alignItems="center" spacing={{ xs: 2, sm: 3 }}>
+          <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 2.5 }}>
             <Link
               component={NextLink}
               href="#arena"
               underline="none"
               sx={{
-                color: homeTokens.textMuted,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1.25,
+                color: homeTokens.text,
                 fontSize: 14,
-                fontWeight: 500,
-                '&:hover': { color: homeTokens.text },
+                '&:hover': { color: homeTokens.accent },
               }}
             >
-              Live Arena
+              <LiveDot />
+              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                Live Arena
+              </Box>
             </Link>
+
+            <Box sx={{ display: { xs: 'none', sm: 'block' }, width: '1px', height: 24, bgcolor: homeTokens.borderStrong }} />
 
             <Button
               component={NextLink}
@@ -58,14 +81,22 @@ export default function HomeNav() {
               variant="outlined"
               size="small"
               sx={{
-                borderColor: homeTokens.borderStrong,
-                color: homeTokens.text,
+                px: { xs: 1.25, sm: 2 },
+                borderRadius: 999,
+                borderColor: homeTokens.accent,
+                color: homeTokens.accent,
+                fontSize: { xs: 12, sm: 14 },
                 textTransform: 'none',
                 whiteSpace: 'nowrap',
-                '&:hover': { borderColor: homeTokens.text, bgcolor: 'transparent' },
+                '&:hover': { borderColor: homeTokens.accent, bgcolor: 'rgba(194, 31, 48, 0.12)' },
               }}
             >
-              Founding Rate
+              <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                Lock In $19/mo Founding Rate
+              </Box>
+              <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                Founding Rate
+              </Box>
             </Button>
           </Stack>
         </Stack>

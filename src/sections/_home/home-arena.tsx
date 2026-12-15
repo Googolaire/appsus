@@ -27,88 +27,109 @@ export default function HomeArena() {
       component="section"
       id="arena"
       aria-labelledby="arena-heading"
-      sx={{ borderTop: 1, borderColor: homeTokens.border, py: { xs: 8, md: 10 } }}
+      sx={{
+        position: 'relative',
+        borderTop: 1,
+        borderColor: homeTokens.border,
+        py: { xs: 6, md: 8 },
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '1px',
+          background: `linear-gradient(90deg, transparent, ${homeTokens.accent}, transparent)`,
+          opacity: 0.75,
+        },
+      }}
     >
       <Container maxWidth="lg">
-        <Stack spacing={4}>
-          <Stack
-            direction={{ xs: 'column', md: 'row' }}
-            justifyContent="space-between"
-            alignItems={{ xs: 'flex-start', md: 'flex-end' }}
-            spacing={3}
-          >
-            <Stack spacing={1.5} sx={{ maxWidth: 560 }}>
-              <Stack direction="row" alignItems="center" spacing={1}>
-                <LiveDot />
-                <Typography
-                  variant="overline"
-                  sx={{ color: homeTokens.accent, letterSpacing: '0.12em' }}
-                >
-                  Live Arena
-                </Typography>
-              </Stack>
-
-              <Typography
-                id="arena-heading"
-                component="h2"
-                variant="h2"
-                sx={{ fontFamily: 'inherit', fontSize: { xs: 32, md: 40 }, letterSpacing: '-0.02em' }}
-              >
-                Sandboxes under live testing
-              </Typography>
-
-              <Typography variant="body1" sx={{ color: homeTokens.textMuted }}>
-                Builders are poking at these right now. Fork a room, reproduce a finding, or pin
-                your own.
-              </Typography>
-            </Stack>
-
-            <ToggleButtonGroup
-              exclusive
-              size="small"
-              aria-label="Filter rooms"
-              value={filter}
-              onChange={(_event, nextFilter: RoomFilter | null) => {
-                if (nextFilter) setFilter(nextFilter);
-              }}
+        <Stack spacing={{ xs: 3, md: 3.5 }}>
+          <Stack direction="row" alignItems="center" justifyContent="center" spacing={2}>
+            <Box sx={{ height: '1px', flex: 1, bgcolor: homeTokens.border }} />
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1}
               sx={{
-                flexWrap: 'wrap',
-                gap: 1,
-                bgcolor: 'transparent',
-                border: 0,
-                '& .MuiToggleButton-root': {
-                  borderRadius: 999,
-                  border: 1,
-                  borderColor: homeTokens.border,
-                  whiteSpace: 'nowrap',
-                },
+                px: 2,
+                py: 0.75,
+                border: 1,
+                borderColor: homeTokens.accent,
+                borderRadius: 999,
+                color: homeTokens.accent,
               }}
             >
-              {ROOM_FILTERS.map((option) => (
-                <ToggleButton
-                  key={option.value}
-                  value={option.value}
-                  sx={{
-                    px: 1.75,
-                    textTransform: 'none',
-                    fontSize: 14,
-                    color: homeTokens.textMuted,
-                    '&.Mui-selected, &.Mui-selected:hover': {
-                      color: homeTokens.text,
-                      bgcolor: homeTokens.surfaceRaised,
-                    },
-                    '&:hover': { color: homeTokens.text, bgcolor: homeTokens.surface },
-                  }}
-                >
-                  {option.label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
+              <LiveDot />
+              <Typography variant="caption" sx={{ fontWeight: 700, textTransform: 'uppercase' }}>
+                Live Hack-Me &amp; Stress-Test Arena
+              </Typography>
+            </Stack>
+            <Box sx={{ height: '1px', flex: 1, bgcolor: homeTokens.border }} />
           </Stack>
 
-          <Box sx={{ maxWidth: 560 }}>
-            <GithubImportField />
-          </Box>
+          <Stack spacing={1}>
+            <Typography
+              id="arena-heading"
+              component="h2"
+              sx={{ fontFamily: 'inherit', fontSize: { xs: 28, md: 40 }, fontWeight: 750, letterSpacing: '-0.035em' }}
+            >
+              Live Hack-Me &amp; Stress-Test Arena
+            </Typography>
+            <Typography variant="body1" sx={{ color: homeTokens.textMuted, maxWidth: 780, fontSize: { xs: 15, md: 18 } }}>
+              Put your AI-built application to the test. Invite developers to discover vulnerabilities,
+              pin bugs, and fork your project.
+            </Typography>
+          </Stack>
+
+          <GithubImportField actionLabel="Spin Up Test Room" />
+
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            aria-label="Filter rooms"
+            value={filter}
+            onChange={(_event, nextFilter: RoomFilter | null) => {
+              if (nextFilter) setFilter(nextFilter);
+            }}
+            sx={{
+              display: 'flex',
+              alignSelf: 'flex-start',
+              flexWrap: 'wrap',
+              gap: 1,
+              bgcolor: 'transparent',
+              border: 0,
+              '& .MuiToggleButton-root': {
+                borderRadius: 999,
+                border: 1,
+                borderColor: homeTokens.borderStrong,
+                whiteSpace: 'nowrap',
+              },
+            }}
+          >
+            {ROOM_FILTERS.map((option) => (
+              <ToggleButton
+                key={option.value}
+                value={option.value}
+                sx={{
+                  px: 1.75,
+                  py: 0.75,
+                  textTransform: 'none',
+                  fontSize: 14,
+                  color: homeTokens.textMuted,
+                  '&.Mui-selected, &.Mui-selected:hover': {
+                    color: homeTokens.text,
+                    bgcolor: homeTokens.accent,
+                    borderColor: homeTokens.accent,
+                  },
+                  '&:hover': { color: homeTokens.text, bgcolor: homeTokens.surface },
+                }}
+              >
+                {option.label}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
 
           <Box
             component="ul"

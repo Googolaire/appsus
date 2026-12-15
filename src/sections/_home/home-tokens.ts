@@ -3,15 +3,15 @@ import type { SxProps, Theme } from '@mui/material/styles';
 // ----------------------------------------------------------------------
 
 export const homeTokens = {
-  background: '#0A0A0B',
-  surface: '#131316',
-  surfaceRaised: '#1B1B20',
-  border: 'rgba(255, 255, 255, 0.08)',
-  borderStrong: 'rgba(255, 255, 255, 0.16)',
-  text: '#F4F4F5',
-  textMuted: '#8B8B93',
-  accent: '#7DD3FC',
-  accentText: '#0A0A0B',
+  background: '#3B3D70',
+  surface: '#343665',
+  surfaceRaised: '#2F315D',
+  border: 'rgba(255, 255, 255, 0.14)',
+  borderStrong: 'rgba(255, 255, 255, 0.3)',
+  text: '#FFFFFF',
+  textMuted: '#D2D3E2',
+  accent: '#C21F30',
+  accentText: '#FFFFFF',
 } as const;
 
 export const monoFontFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -24,5 +24,6 @@ export const homeFieldSx: SxProps<Theme> = {
     '& fieldset': { borderColor: homeTokens.border },
     '&:hover fieldset': { borderColor: homeTokens.borderStrong },
     '&.Mui-focused fieldset': { borderColor: homeTokens.accent },
+    '& input::placeholder': { color: homeTokens.textMuted, opacity: 1 },
   },
 };

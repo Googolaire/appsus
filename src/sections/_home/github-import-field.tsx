@@ -8,6 +8,9 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+
+import Iconify from 'src/components/iconify';
 
 import { paths } from 'src/routes/paths';
 
@@ -17,7 +20,11 @@ import { homeFieldSx, homeTokens } from './home-tokens';
 
 const GITHUB_REPO_PATTERN = /^(https?:\/\/)?(www\.)?github\.com\/[\w.-]+\/[\w.-]+\/?$/i;
 
-export default function GithubImportField() {
+type Props = {
+  actionLabel?: string;
+};
+
+export default function GithubImportField({ actionLabel = 'Import' }: Props) {
   const router = useRouter();
 
   const [repoUrl, setRepoUrl] = useState('');
@@ -50,7 +57,14 @@ export default function GithubImportField() {
             setRepoUrl(event.target.value);
             setError(null);
           }}
-          placeholder="github.com/owner/repo"
+          placeholder="Paste public GitHub URL..."
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Iconify icon="mdi:github" width={22} sx={{ color: homeTokens.text }} />
+              </InputAdornment>
+            ),
+          }}
           inputProps={{ 'aria-label': 'GitHub repository URL' }}
           error={Boolean(error)}
           helperText={error}
@@ -62,18 +76,22 @@ export default function GithubImportField() {
 
         <Button
           type="submit"
-          variant="outlined"
+          variant="contained"
+          endIcon={<Iconify icon="mdi:arrow-right" />}
           sx={{
-            height: 40,
-            textTransform: 'none',
-            px: 2.5,
+            minHeight: 48,
+            px: { xs: 2, sm: 3 },
+            borderRadius: 2,
             flexShrink: 0,
-            color: homeTokens.text,
-            borderColor: homeTokens.borderStrong,
-            '&:hover': { borderColor: homeTokens.text, bgcolor: 'transparent' },
+            bgcolor: homeTokens.accent,
+            color: homeTokens.accentText,
+            fontWeight: 700,
+            textTransform: 'none',
+            whiteSpace: 'nowrap',
+            '&:hover': { bgcolor: homeTokens.accent, filter: 'brightness(0.94)' },
           }}
         >
-          Import
+          {actionLabel}
         </Button>
       </Stack>
     </Box>

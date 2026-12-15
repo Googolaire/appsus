@@ -14,7 +14,7 @@ export default function LiveDot() {
         flexShrink: 0,
         borderRadius: '50%',
         bgcolor: homeTokens.accent,
-        boxShadow: '0 0 0 3px rgba(125, 211, 252, 0.18)',
+        boxShadow: '0 0 0 3px rgba(194, 31, 48, 0.2)',
       }}
     />
   );

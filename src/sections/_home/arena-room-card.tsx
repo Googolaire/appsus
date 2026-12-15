@@ -6,6 +6,7 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
+import Iconify from 'src/components/iconify';
 import { paths } from 'src/routes/paths';
 
 import LiveDot from './live-dot';
@@ -25,95 +26,132 @@ export default function ArenaRoomCard({ room }: Props) {
     <Stack
       component="article"
       aria-labelledby={titleId}
-      spacing={2.5}
+      spacing={1.5}
       sx={{
         flexGrow: 1,
-        p: 2.5,
-        borderRadius: 2,
+        p: { xs: 2, md: 2.25 },
+        borderRadius: 2.5,
         bgcolor: homeTokens.surface,
         border: 1,
         borderColor: homeTokens.border,
-        transition: 'border-color 160ms ease',
-        '&:hover': { borderColor: homeTokens.borderStrong },
+        transition: 'transform 180ms ease, border-color 180ms ease, background-color 180ms ease',
+        '&:hover': {
+          transform: 'translateY(-3px)',
+          borderColor: homeTokens.borderStrong,
+          bgcolor: homeTokens.surfaceRaised,
+        },
       }}
     >
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography
-          variant="caption"
+      <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
+        <Chip
+          icon={<Iconify icon="mdi:shield-outline" width={15} />}
+          label={ROOM_KIND_LABELS[room.kind]}
+          size="small"
           sx={{
-            color: homeTokens.textMuted,
-            fontWeight: 600,
-            letterSpacing: '0.08em',
+            height: 28,
+            border: 1,
+            borderColor: 'rgba(194, 31, 48, 0.55)',
+            bgcolor: 'rgba(194, 31, 48, 0.14)',
+            color: '#FFFFFF',
+            fontWeight: 700,
             textTransform: 'uppercase',
+            '& .MuiChip-icon': { color: homeTokens.accent, ml: 0.75 },
           }}
-        >
-          {ROOM_KIND_LABELS[room.kind]}
-        </Typography>
-
-        <Stack direction="row" alignItems="center" spacing={1}>
+        />
+        <Stack direction="row" alignItems="center" spacing={0.75}>
           <LiveDot />
-          <Typography variant="caption" sx={{ color: homeTokens.textMuted }}>
-            Live
-          </Typography>
+          <Typography variant="caption" sx={{ color: homeTokens.textMuted }}>Live</Typography>
         </Stack>
       </Stack>
 
-      <Stack spacing={1.5}>
+      <Box sx={{ minHeight: 96, pt: 0.5 }}>
         <Typography
           id={titleId}
           component="h3"
-          variant="h5"
-          sx={{ fontFamily: 'inherit', color: homeTokens.text }}
+          sx={{
+            color: homeTokens.text,
+            fontFamily: 'inherit',
+            fontSize: { xs: 18, md: 20 },
+            lineHeight: 1.22,
+            letterSpacing: '-0.035em',
+            fontWeight: 700,
+            mb: 0.5,
+          }}
         >
           {room.name}
         </Typography>
-
-        <Stack direction="row" flexWrap="wrap" gap={1}>
-          {room.stack.map((tech) => (
-            <Chip
-              key={tech}
-              label={tech}
-              size="small"
-              variant="outlined"
-              sx={{
-                borderRadius: 1,
-                color: homeTokens.textMuted,
-                borderColor: homeTokens.border,
-              }}
-            />
-          ))}
-        </Stack>
-      </Stack>
-
-      <Stack direction="row" spacing={3}>
-        <Stat value={room.testersLive} label="Testers" />
-        <Stat value={room.pinnedBugs} label="Pinned bugs" />
-        <Stat value={room.forks} label="Forks" />
-      </Stack>
-
-      <Box sx={{ p: 1.5, borderRadius: 1.5, bgcolor: homeTokens.surfaceRaised }}>
-        <Typography variant="caption" component="p" sx={{ color: homeTokens.textMuted, mb: 0.5 }}>
-          Latest pinned finding
+        <Typography variant="body2" sx={{ color: homeTokens.textMuted, fontSize: 14 }}>
+          Built with {room.builder}
         </Typography>
-        <Typography variant="body2" component="p" sx={{ color: homeTokens.text }}>
-          {room.latestFinding}
+        <Typography variant="body2" sx={{ color: homeTokens.textMuted, mt: 0.5, fontSize: 14 }}>
+          {room.description}
         </Typography>
       </Box>
+
+      <Stack direction="row" flexWrap="wrap" gap={0.75}>
+        {room.stack.map((tech) => (
+          <Chip
+            key={tech}
+            label={tech}
+            size="small"
+            sx={{
+              height: 27,
+              borderRadius: 1.5,
+              bgcolor: homeTokens.surfaceRaised,
+              color: homeTokens.text,
+              fontSize: 12,
+            }}
+          />
+        ))}
+      </Stack>
+
+      <Stack direction="row" justifyContent="space-between" gap={1} sx={{ py: 0.5 }}>
+        <Stat value={room.testersLive} label="Testers" icon="mdi:account-group" />
+        <Stat value={room.pinnedBugs} label="Bugs" icon="mdi:bug" />
+        <Stat value={room.forks} label="Forks" icon="mdi:source-fork" />
+      </Stack>
+
+      <Stack
+        direction="row"
+        alignItems="center"
+        spacing={1}
+        sx={{
+          minHeight: 42,
+          px: 1.25,
+          py: 0.75,
+          borderRadius: 1.5,
+          bgcolor: homeTokens.surfaceRaised,
+          border: 1,
+          borderColor: homeTokens.border,
+        }}
+      >
+        <Iconify icon="mdi:alert-circle" width={18} sx={{ color: homeTokens.accent, flexShrink: 0 }} />
+        <Typography variant="caption" sx={{ color: homeTokens.textMuted, lineHeight: 1.35 }}>
+          <Box component="span" sx={{ color: homeTokens.accent, fontWeight: 700 }}>
+            {room.findingLabel}:{' '}
+          </Box>
+          {room.latestFinding}
+        </Typography>
+      </Stack>
 
       <Button
         component={NextLink}
         href={paths.room.detail(room.id)}
         variant="contained"
         fullWidth
+        endIcon={<Iconify icon="mdi:arrow-right" />}
         sx={{
           mt: 'auto',
+          minHeight: 44,
+          borderRadius: 1.75,
           textTransform: 'none',
-          bgcolor: homeTokens.text,
-          color: homeTokens.background,
-          '&:hover': { bgcolor: '#E4E4E7' },
+          fontWeight: 700,
+          bgcolor: homeTokens.accent,
+          color: homeTokens.accentText,
+          '&:hover': { bgcolor: homeTokens.accent, filter: 'brightness(0.94)' },
         }}
       >
-        {'Fork & Enter War Room →'}
+        Fork &amp; Enter War Room
       </Button>
     </Stack>
   );
@@ -124,20 +162,24 @@ export default function ArenaRoomCard({ room }: Props) {
 type StatProps = {
   value: number;
   label: string;
+  icon: string;
 };
 
-function Stat({ value, label }: StatProps) {
+function Stat({ value, label, icon }: StatProps) {
   return (
-    <Box>
-      <Typography
-        variant="subtitle1"
-        sx={{ color: homeTokens.text, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}
-      >
-        {value.toLocaleString('en-US')}
-      </Typography>
-      <Typography variant="caption" sx={{ color: homeTokens.textMuted }}>
-        {label}
-      </Typography>
-    </Box>
+    <Stack direction="row" alignItems="center" spacing={0.6}>
+      <Iconify icon={icon} width={17} sx={{ color: homeTokens.accent }} />
+      <Box>
+        <Typography
+          variant="subtitle2"
+          sx={{ color: homeTokens.text, fontWeight: 700, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1 }}
+        >
+          {value.toLocaleString('en-US')}
+        </Typography>
+        <Typography variant="caption" sx={{ color: homeTokens.textMuted, fontSize: 11 }}>
+          {label}
+        </Typography>
+      </Box>
+    </Stack>
   );
 }

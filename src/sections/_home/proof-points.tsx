@@ -8,9 +8,9 @@ import { homeTokens, monoFontFamily } from './home-tokens';
 // ----------------------------------------------------------------------
 
 const PROOF_POINTS = [
-  { id: 'preview', label: 'Live preview in less than 2 seconds', mono: false },
-  { id: 'cli', label: 'npx vibe-cli link', mono: true },
-  { id: 'export', label: '1-Click Docker + SQL export', mono: false },
+  { id: 'preview', label: 'Live preview in <2s', icon: 'mdi:lightning-bolt' },
+  { id: 'cli', label: 'npx vibe-cli link', icon: 'mdi:link-variant' },
+  { id: 'export', label: '1-Click Docker + SQL export', icon: 'mdi:database' },
 ];
 
 export default function ProofPoints() {
@@ -20,8 +20,17 @@ export default function ProofPoints() {
       direction={{ xs: 'column', sm: 'row' }}
       alignItems="center"
       justifyContent="center"
-      spacing={{ xs: 1.5, sm: 4 }}
-      sx={{ listStyle: 'none', p: 0, m: 0, pt: 3 }}
+      spacing={{ xs: 1.25, sm: 2.5 }}
+      sx={{
+        listStyle: 'none',
+        p: 0,
+        m: 0,
+        pt: { xs: 1, md: 1.5 },
+        '& > li + li': {
+          borderLeft: { sm: `1px solid ${homeTokens.borderStrong}` },
+          pl: { sm: 2.5 },
+        },
+      }}
     >
       {PROOF_POINTS.map((point) => (
         <Stack
@@ -32,13 +41,14 @@ export default function ProofPoints() {
           spacing={1}
           sx={{ color: homeTokens.textMuted }}
         >
-          <Iconify icon="mdi:check-circle-outline" width={16} sx={{ color: homeTokens.accent }} />
+          <Iconify icon={point.icon} width={21} sx={{ color: homeTokens.accent }} />
           <Typography
             variant="body2"
             sx={{
               color: 'inherit',
-              fontFamily: point.mono ? monoFontFamily : 'inherit',
+              fontFamily: point.id === 'cli' ? monoFontFamily : 'inherit',
               fontSize: 14,
+              whiteSpace: 'nowrap',
             }}
           >
             {point.label}

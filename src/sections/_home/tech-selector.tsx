@@ -38,14 +38,17 @@ export default function TechSelector({ value, onChange }: Props) {
         aria-expanded={open}
         aria-label={`Technology: ${value}`}
         onClick={(event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)}
+        startIcon={<Iconify icon="mdi:code-tags" />}
         endIcon={<Iconify icon="mdi:chevron-down" />}
         sx={{
-          px: 1.5,
+          minHeight: 42,
+          px: 1.75,
           textTransform: 'none',
           borderRadius: 999,
-          color: homeTokens.textMuted,
-          borderColor: homeTokens.border,
-          '&:hover': { color: homeTokens.text, borderColor: homeTokens.borderStrong, bgcolor: 'transparent' },
+          color: homeTokens.text,
+          borderColor: homeTokens.borderStrong,
+          bgcolor: 'rgba(255, 255, 255, 0.02)',
+          '&:hover': { color: homeTokens.text, borderColor: homeTokens.accent, bgcolor: 'rgba(194, 31, 48, 0.12)' },
         }}
       >
         {value}
