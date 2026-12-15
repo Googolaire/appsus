@@ -27,11 +27,11 @@ export default function HomeNav() {
             component={NextLink}
             href="/"
             underline="none"
-            aria-label="apps.us vibe home"
+            aria-label="APP.S.US vibe home"
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 1.5,
+              gap: 1,
               color: homeTokens.text,
               fontFamily: monoFontFamily,
               fontSize: { xs: 14, sm: 18 },
@@ -41,16 +41,19 @@ export default function HomeNav() {
           >
             <Box
               component="img"
-              src="/apps-us-logo-nav.png"
-              alt="apps.us / vibe"
+              src="/apps-us-logo-wordmark.png"
+              alt="APP.S.US"
               sx={{
                 display: 'block',
-                width: { xs: 190, md: 280, lg: 350 },
+                width: { xs: 170, sm: 170, md: 280, lg: 350 },
                 height: 'auto',
                 objectFit: 'contain',
                 flexShrink: 0,
               }}
             />
+            <Box component="span" sx={{ fontSize: { xs: 12, sm: 14, md: 16 } }}>
+              / vibe
+            </Box>
           </Link>
 
           <Stack direction="row" alignItems="center" spacing={{ xs: 1, sm: 2.5 }}>
