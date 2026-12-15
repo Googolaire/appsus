@@ -99,6 +99,11 @@ export const paths = {
     player: '/components/player',
     textMaxLine: '/components/text-max-line',
   },
+  // Rooms
+  room: {
+    root: '/room',
+    detail: (id: string) => `/room/${id}`,
+  },
   // Others
   pages: '/pages',
   docs: 'https://zone-docs.vercel.app',

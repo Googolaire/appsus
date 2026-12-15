@@ -1,49 +1,64 @@
-import { useRef } from 'react';
 import Box from '@mui/material/Box';
-import { alpha, useTheme } from '@mui/material/styles';
-import { useResponsive } from 'src/hooks/use-responsive';
-import { useBoundingClientRect } from 'src/hooks/use-bounding-client-rect';
-import { bgGradient } from 'src/theme/css';
-import { HEADER } from 'src/layouts/config-layout';
+import Stack from '@mui/material/Stack';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+
+import PromptComposer from './prompt-composer';
+import ProofPoints from './proof-points';
+import SecondaryActions from './secondary-actions';
+import { homeTokens } from './home-tokens';
+
 // ----------------------------------------------------------------------
 
 export default function HomeHero() {
-  const theme = useTheme();
-
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const mdUp = useResponsive('up', 'md');
-
-  const container = useBoundingClientRect(containerRef);
-
-  const offsetLeft = container?.left;
-
   return (
-    <Box
-      sx={{
-        ...bgGradient({
-          color: alpha(theme.palette.background.default, 0.9),
-          imgUrl: '/assets/background/overlay_1.jpg',
-        }),
-        overflow: 'hidden',
-        position: 'relative',
-        height: { md: `calc(100vh - ${HEADER.H_DESKTOP}px)` },
-      }}
+    <Container
+      component="section"
+      maxWidth="lg"
+      aria-labelledby="home-headline"
+      sx={{ position: 'relative', zIndex: 1, pt: { xs: 7, sm: 9, md: 10 }, pb: { xs: 6, md: 8 } }}
     >
-      
-
-      {mdUp && (
-        <Box
+      <Stack spacing={{ xs: 2.5, md: 3 }} alignItems="center" textAlign="center">
+        <Typography
+          id="home-headline"
+          component="h1"
           sx={{
-            maxWidth: 1280,
-            position: 'absolute',
-            bottom: { md: '20%', lg: 40 },
-            right: { md: -110, xl: 0 },
-            width: { md: `calc(100% - ${offsetLeft}px)` },
+            fontFamily: 'inherit',
+            fontSize: { xs: 42, sm: 56, md: 76 },
+            maxWidth: 900,
+            letterSpacing: '-0.055em',
+            lineHeight: { xs: 1.02, md: 0.98 },
+            fontWeight: 800,
           }}
         >
+          <Box component="span" sx={{ display: 'block' }}>
+            Vibe code without
+          </Box>
+          <Box component="span" sx={{ display: 'block', color: homeTokens.accent }}>
+            hitting a ceiling.
+          </Box>
+        </Typography>
+
+        <Typography
+          variant="body1"
+          sx={{ color: homeTokens.textMuted, maxWidth: 720, fontSize: { xs: 16, md: 22 }, lineHeight: 1.45 }}
+        >
+          Build, ship, and share your ideas with the power of AI.
+          <Box component="span" sx={{ display: { xs: 'inline', sm: 'block' } }}>
+            {' '}Start with a prompt and take full control.
+          </Box>
+        </Typography>
+
+        <Box sx={{ width: 1, maxWidth: 840, pt: { xs: 1, md: 1.5 } }}>
+          <PromptComposer />
         </Box>
-      )}
-    </Box>
+
+        <Box sx={{ width: 1, maxWidth: 780, pt: { xs: 0, md: 0.5 } }}>
+          <SecondaryActions />
+        </Box>
+
+        <ProofPoints />
+      </Stack>
+    </Container>
   );
 }

@@ -1,21 +1,22 @@
 'use client';
 
-import { useScroll } from 'framer-motion';
+import Box from '@mui/material/Box';
 
-import MainLayout from 'src/layouts/main';
-
-import ScrollProgress from 'src/components/scroll-progress';
-
+import HomeArena from '../home-arena';
 import HomeHero from '../home-hero';
+import HomeNav from '../home-nav';
+import { homeTokens } from '../home-tokens';
+
 // ----------------------------------------------------------------------
 
 export default function HomeView() {
-  const { scrollYProgress } = useScroll();
-
   return (
-    <MainLayout>
-      <ScrollProgress scrollYProgress={scrollYProgress} />
-      <HomeHero />
-    </MainLayout>
+    <Box sx={{ minHeight: '100vh', bgcolor: homeTokens.background, color: homeTokens.text }}>
+      <HomeNav />
+      <Box component="main">
+        <HomeHero />
+        <HomeArena />
+      </Box>
+    </Box>
   );
 }
