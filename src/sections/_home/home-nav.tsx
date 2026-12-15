@@ -45,7 +45,7 @@ export default function HomeNav() {
               alt="apps.us / vibe"
               sx={{
                 display: 'block',
-                width: { xs: 158, sm: 220 },
+                width: { xs: 190, md: 280, lg: 350 },
                 height: 'auto',
                 objectFit: 'contain',
                 flexShrink: 0,
